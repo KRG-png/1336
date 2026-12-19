@@ -1,0 +1,7 @@
+dist/
+backups/
+__pycache__/
+*.pyc
+*.exe
+*.h5u
+*.pak

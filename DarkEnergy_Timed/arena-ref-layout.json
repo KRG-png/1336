@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "target": "arena-ref candidate; Pioneer 3.1.7 identity and runtime behavior not yet proven",
+  "exe_sha256": "d35af89615857b2c313c06abb238c6af8033f75d4c64fe101a2d8f84a91e6c21",
+  "pak_sha256": "ba4fabbd4cb74f92964447371603eaddf60963812a6714cef2e64ae85835779f",
+  "image_base": 4194304,
+  "base_load_va": 12739750,
+  "resume_va": 12739756,
+  "base_load_original_hex": "8b6d1c0fafc8",
+  "player_vtable_va": 14786716,
+  "player_world_slot": 0,
+  "player_subobject_offset": 28,
+  "player_world_offset": 552,
+  "player_world_complete_offset": 580,
+  "player_world_getter_va": 11906288,
+  "player_world_getter_hex": "8b8128020000c3",
+  "world_vtable_va": 15083020,
+  "world_day_slot": 168,
+  "world_day_offset": 72,
+  "world_day_value_offset": 0,
+  "world_day_getter_va": 12982960,
+  "world_day_getter_hex": "8d4148c3",
+  "verification": {
+    "status": "static-byte-verification-and-x86-cave-emulation-only",
+    "target_identity_confirmed": false,
+    "runtime_tested": false,
+    "evidence": "TARGET_VERIFICATION.md",
+    "address_notation": "JSON integers are decimal; hexadecimal addresses are documented in TARGET_VERIFICATION.md"
+  }
+}
