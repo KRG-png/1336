@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AdvMapDescTag>
+	<AdvMapDesc href="map.xdb#xpointer(/AdvMapDesc)"/>
+	<NameFileRef href="mapname-text-0.txt"/>
+	<DescriptionFileRef href="mapdesc-text-0.txt"/>
+	<TileX>256</TileX>
+	<TileY>256</TileY>
+	<MapGoal href="mapobjective-text-0.txt"/>
+	<CustomMapGoal>true</CustomMapGoal>
+	<teams>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+		<Item>1</Item>
+	</teams>
+	<thumbnailImages>
+		<Item href="minimap_floor_01.xdb#xpointer(/Texture)"/>
+	</thumbnailImages>
+	<HasUnderground>false</HasUnderground>
+	<RandomMap>true</RandomMap>
+	<CustomGameMap>false</CustomGameMap>
+	<Version>1</Version>
+</AdvMapDescTag>
