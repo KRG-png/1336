@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "target": "Pioneer 3.1.7 installation EXE; static version string 3.1.2.98 (a2-p1 r28793); gameplay validation still required",
+  "exe_sha256": "d35af89615857b2c313c06abb238c6af8033f75d4c64fe101a2d8f84a91e6c21",
+  "pak_sha256": "ba4fabbd4cb74f92964447371603eaddf60963812a6714cef2e64ae85835779f",
+  "image_base": "0x400000",
+  "section_name": ".h5art",
+  "cave_va": "0x11d9000",
+  "call_site_va": "0x4ed7d4",
+  "call_site_original_hex": "e897977b00",
+  "original_builder_va": "0xca6f70",
+  "stats_accessor_va": "0xca63b0",
+  "stat_name_array_va": "0xfd9990",
+  "stat_name_stride": 12,
+  "itoa_import_va": "0xe0a33c",
+  "itoa_import_name": "_itow",
+  "wcslen_import_va": "0xe0a2c4",
+  "wcslen_import_name": "wcslen",
+  "expected_code": {
+    "0xca6f70": "81ecdc010000535556576a488bf9e84d20bdff8bf033db83c4043bf374158bce",
+    "0xca63b0": "568b712885f67c09e8e314baff3bf07c0233f68bcee8061ebaff83c0405ec3",
+    "0x4957c0": "558b6c240c56578b7c24103bfd8bf17453538b4604668b1f8d48023b4e0875292b06c744241401000000d1f883f801894424188d4c241472048d4c24188b1103d0528bcee897ddf6ff8b460466c7400200008b4e046689198346040283c7023bfd75af5b5f8bc65e5dc20800",
+    "0x4ed810": "568b74240857568bf9ff15c4a2e00083c4048d044650568bcfe8927ffaff5f5ec20400",
+    "0x4ed7f0": "8b4424048b50048b005250e8c07ffaffc20400",
+    "0x7c3f50": "535556578bd9e805fdffff33f6f605d04cfe0001754b830dd04cfe0001684891",
+    "0x7c4072": "e9b933d0ff",
+    "0xdad380": "5668448ee200682c8ee200b99099fd00e88b4765ff33f668298ee20068108ee2",
+    "0x5fb6ef": "8d0c768d0c8d9099fd00884424",
+    "0x4ed7cc": "8b4ec88d44242050e897977b008d4c24208bf0e85c0900005f8bc65e"
+  },
+  "stats": [
+    {"display_index": 0, "name": "Attack", "id": "TOOLTIP_ATTIRBUTE_ATTACK", "id_va": "0xe28e2c", "id_end_va": "0xe28e44", "record_offset": 68, "accessor_offset": 4},
+    {"display_index": 1, "name": "Defence", "id": "TOOLTIP_ATTIRBUTE_DEFENCE", "id_va": "0xe28e10", "id_end_va": "0xe28e29", "record_offset": 72, "accessor_offset": 8},
+    {"display_index": 2, "name": "SpellPower", "id": "TOOLTIP_ATTIRBUTE_SPELLPOWER", "id_va": "0xe28df0", "id_end_va": "0xe28e0c", "record_offset": 80, "accessor_offset": 16},
+    {"display_index": 3, "name": "Knowledge", "id": "TOOLTIP_ATTIRBUTE_KNOWLEDGE", "id_va": "0xe28dd4", "id_end_va": "0xe28def", "record_offset": 76, "accessor_offset": 12},
+    {"display_index": 4, "name": "Morale", "id": "TOOLTIP_ATTIRBUTE_MORALE", "id_va": "0xe28db8", "id_end_va": "0xe28dd0", "record_offset": 84, "accessor_offset": 20},
+    {"display_index": 5, "name": "Luck", "id": "TOOLTIP_ATTIRBUTE_LUCK", "id_va": "0xe28da0", "id_end_va": "0xe28db6", "record_offset": 88, "accessor_offset": 24}
+  ],
+  "verification": {
+    "status": "static-byte-verification-and-x86-emulation-only",
+    "target_identity_confirmed": true,
+    "runtime_tested": false,
+    "windows_pioneer_gameplay_tested": false,
+    "ready": false
+  }
+}
