@@ -1,7 +1,7 @@
 # Мод «Тёмная энергия 10000» — Heroes of Might and Magic V: Tribes of the East 3.1
 
 > **Актуальная задача:** timed-мод для **Heroes V Online 3.1.7 by Pioneer** —
-> 200, затем +1000 каждые 14 игровых дней, timed-лимит 10000 с последним +800.
+> 200, затем +500 каждые 7 игровых дней, timed-лимит 10000 с последним +300.
 > В [`DarkEnergy_Timed/`](DarkEnergy_Timed/README.md) есть hash-pinned arena-ref
 > candidate, format-2 native patcher и пройденная x86-эмуляция cave. Точная
 > Pioneer identity и runtime (refill, save/load, multiplayer, launcher) ещё не

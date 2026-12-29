@@ -28,7 +28,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from curve import boundary_schedule
+from curve import BASE, FINAL_STEP, INTERVAL_DAYS, STEP, TIMED_LIMIT, boundary_schedule
 from data_mod import DataModError, build_data_mod
 from native_patch import PatchError, load_layout, write_patched_copy
 
@@ -140,11 +140,11 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             "native_patch": native_report,
             "data_mod": data_report,
             "curve": {
-                "base": 200,
-                "step": 1000,
-                "interval_elapsed_days": 14,
-                "timed_limit": 10000,
-                "final_increment": 800,
+                "base": BASE,
+                "step": STEP,
+                "interval_elapsed_days": INTERVAL_DAYS,
+                "timed_limit": TIMED_LIMIT,
+                "final_increment": FINAL_STEP,
                 "day_numbering": "elapsed day 0 = first game day; Lua GetDate(DAY) = elapsed day + 1",
                 "additional_terms": "hero, amplifier and grail terms are preserved and are not capped by 10000",
                 "schedule": _schedule_json(),

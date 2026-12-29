@@ -115,10 +115,25 @@ class NativeCaveEmulationTests(unittest.TestCase):
 
     def test_curve_boundaries_execute_and_preserve_original_state(self):
         reference = self.execute(BASE_LOAD)
-        for day in (0, 13, 14, 27, 28, 126, 139, 140, 141, 1000):
+        expected_by_day = {
+            0: 200,
+            6: 200,
+            7: 700,
+            13: 700,
+            14: 1200,
+            126: 9200,
+            132: 9200,
+            133: 9700,
+            139: 9700,
+            140: 10000,
+            141: 10000,
+            1000: 10000,
+        }
+        for day, expected in expected_by_day.items():
             with self.subTest(day=day):
                 actual = self.execute(CAVE_ORIGIN, day=day)
                 self.assert_original_registers_and_flags(reference, actual)
+                self.assertEqual(actual.reg_read(x86.UC_X86_REG_EBP), expected)
                 self.assertEqual(actual.reg_read(x86.UC_X86_REG_EBP), timed_base(day))
                 self.assertNotEqual(actual.reg_read(x86.UC_X86_REG_EBP), 250)
 
@@ -169,7 +184,10 @@ class NativeCaveEmulationTests(unittest.TestCase):
         source = make_pe()
         report = verify_target(source, make_layout(source))
         self.assertEqual(report["status"], "static-layout-and-synthetic-x86-cave-emulation-passed")
-        self.assertEqual(report["schedule"][2]["energy_base"], 1200)
+        schedule = {row["elapsed_day"]: row["energy_base"] for row in report["schedule"]}
+        self.assertEqual(schedule[7], 700)
+        self.assertEqual(schedule[133], 9700)
+        self.assertEqual(schedule[140], 10000)
         self.assertEqual(report["schedule"][-1]["energy_base"], 10000)
         self.assertIn("wrong_world_getter", report["fallbacks"])
         self.assertFalse(report["runtime_tested"])

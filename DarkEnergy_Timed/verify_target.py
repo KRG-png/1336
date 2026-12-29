@@ -126,7 +126,7 @@ def verify_target(source: bytes, layout: dict[str, Any]) -> dict[str, Any]:
 
     reference = execute(layout["base_load_va"])
     schedule = []
-    for day in (0, 13, 14, 27, 28, 126, 139, 140, 141, 1000):
+    for day in (0, 6, 7, 13, 14, 126, 132, 133, 139, 140, 141, 1000):
         actual = execute(cave_va, day)
         assert_preserved(reference, actual)
         value = actual.reg_read(x86.UC_X86_REG_EBP)

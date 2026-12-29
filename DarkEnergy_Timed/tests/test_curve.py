@@ -20,36 +20,39 @@ from curve import (  # noqa: E402
 
 class TimedCurveTests(unittest.TestCase):
     def test_constants_match_approved_curve(self):
-        self.assertEqual((BASE, STEP, INTERVAL_DAYS, TIMED_LIMIT, FINAL_STEP), (200, 1000, 14, 10000, 800))
+        self.assertEqual((BASE, STEP, INTERVAL_DAYS, TIMED_LIMIT, FINAL_STEP), (200, 500, 7, 10000, 300))
 
     def test_initial_value_and_full_steps(self):
-        expected = [200, 1200, 2200, 3200, 4200, 5200, 6200, 7200, 8200, 9200]
-        self.assertEqual([timed_base(day * INTERVAL_DAYS) for day in range(10)], expected)
+        expected = [200 + 500 * week for week in range(20)]
+        self.assertEqual([timed_base(week * INTERVAL_DAYS) for week in range(20)], expected)
+        self.assertEqual(expected[-1], 9700)
+        self.assertEqual(timed_base(20 * INTERVAL_DAYS), 10000)
 
-    def test_value_changes_only_at_fourteen_day_boundaries(self):
+    def test_value_changes_only_at_seven_day_boundaries(self):
         for day in range(0, 160):
             expected = timed_base((day // INTERVAL_DAYS) * INTERVAL_DAYS)
             self.assertEqual(timed_base(day), expected, day)
-        self.assertEqual(timed_base(13), 200)
+        self.assertEqual(timed_base(6), 200)
+        self.assertEqual(timed_base(7), 700)
+        self.assertEqual(timed_base(13), 700)
         self.assertEqual(timed_base(14), 1200)
-        self.assertEqual(timed_base(27), 1200)
-        self.assertEqual(timed_base(28), 2200)
 
-    def test_final_step_is_capped_800_and_then_flat(self):
-        self.assertEqual(timed_base(126), 9200)
-        self.assertEqual(timed_base(139), 9200)
+    def test_final_step_is_capped_300_and_then_flat(self):
+        self.assertEqual(timed_base(133), 9700)
+        self.assertEqual(timed_base(139), 9700)
         self.assertEqual(timed_base(140), 10000)
         self.assertEqual(timed_base(140) - timed_base(139), FINAL_STEP)
-        self.assertEqual(timed_base(154), 10000)
+        self.assertEqual(timed_base(147), 10000)
         self.assertEqual(timed_base(100000), 10000)
 
     def test_lua_day_is_one_based(self):
         self.assertEqual(elapsed_days_from_lua_day(1), 0)
         self.assertEqual(timed_base_for_lua_day(1), 200)
-        self.assertEqual(timed_base_for_lua_day(14), 200)
+        self.assertEqual(timed_base_for_lua_day(7), 200)
+        self.assertEqual(timed_base_for_lua_day(8), 700)
         self.assertEqual(timed_base_for_lua_day(15), 1200)
-        self.assertEqual(timed_base_for_lua_day(29), 2200)
-        self.assertEqual(timed_base_for_lua_day(140), 9200)
+        self.assertEqual(timed_base_for_lua_day(134), 9700)
+        self.assertEqual(timed_base_for_lua_day(140), 9700)
         self.assertEqual(timed_base_for_lua_day(141), 10000)
 
     def test_additional_engine_terms_are_not_capped(self):
@@ -59,9 +62,10 @@ class TimedCurveTests(unittest.TestCase):
     def test_schedule_has_explicit_final_delta(self):
         schedule = boundary_schedule()
         self.assertEqual(schedule[0], (0, 1, 200, 200))
-        self.assertEqual(schedule[-2], (126, 127, 9200, 1000))
-        self.assertEqual(schedule[-1], (140, 141, 10000, 800))
-        self.assertEqual(len(schedule), 11)
+        self.assertEqual(schedule[-2], (133, 134, 9700, 500))
+        self.assertEqual(schedule[-1], (140, 141, 10000, 300))
+        self.assertEqual(len(schedule), 21)
+        self.assertEqual([row[3] for row in schedule[1:-1]], [500] * 19)
 
     def test_invalid_days_are_rejected(self):
         for value in (-1, -100):

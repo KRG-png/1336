@@ -39,6 +39,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
+from curve import BASE, INTERVAL_DAYS, STEP, TIMED_LIMIT
+
 
 class PatchError(Exception):
     """An input, compatibility, or verification error safe to show to users."""
@@ -276,6 +278,9 @@ class CaveBuilder:
         # world_day_getter, not in the CWorld pointer domain.
         world_day_value_offset = _int(self.layout, "world_day_value_offset", 0, 0x7FFFFFFF)
         resume_va = _int(self.layout, "resume_va", 1)
+        full_steps = (TIMED_LIMIT - BASE) // STEP
+        if not 0 <= full_steps <= 0x7F:
+            raise PatchError("The timed curve's full-step count does not fit the cmp imm8 encoding")
         if player_world_slot % 4:
             raise PatchError("player_world_slot must be a four-byte vtable offset")
         if world_day_slot % 4:
@@ -329,15 +334,15 @@ class CaveBuilder:
         branch_near(0x88, "done")                  # js done (negative day)
         self.emit(bytes.fromhex("89d0"))         # mov eax, edx
         self.emit(bytes.fromhex("31d2"))         # xor edx, edx
-        self.emit(0xB9, self.imm32(14))           # mov ecx, 14
-        self.emit(bytes.fromhex("f7f1"))         # div ecx
-        self.emit(bytes.fromhex("83f809"))       # cmp eax, 9
-        self.relative(0x77, "capped")             # ja capped
-        self.emit(0x69, 0xC0, self.imm32(1000))   # imul eax, eax, 1000
-        self.emit(0x05, self.imm32(200))          # add eax, 200
-        self.relative(0xEB, "store")              # jmp store
+        self.emit(0xB9, self.imm32(INTERVAL_DAYS))  # mov ecx, 7
+        self.emit(bytes.fromhex("f7f1"))           # div ecx
+        self.emit(0x83, 0xF8, full_steps)           # cmp eax, 19
+        self.relative(0x77, "capped")               # ja capped
+        self.emit(0x69, 0xC0, self.imm32(STEP))     # imul eax, eax, 500
+        self.emit(0x05, self.imm32(BASE))           # add eax, 200
+        self.relative(0xEB, "store")                # jmp store
         self.label("capped")
-        self.emit(0xB8, self.imm32(10000))        # mov eax, 10000
+        self.emit(0xB8, self.imm32(TIMED_LIMIT))    # mov eax, 10000
         self.label("store")
         self.emit(bytes.fromhex("89c5"))         # mov ebp, eax
         self.label("done")

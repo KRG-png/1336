@@ -14,18 +14,19 @@ one before evaluating the curve.
 from __future__ import annotations
 
 BASE = 200
-STEP = 1000
-INTERVAL_DAYS = 14
+STEP = 500
+INTERVAL_DAYS = 7
 TIMED_LIMIT = 10000
-FINAL_STEP = 800
+FINAL_STEP = 300
 
 
 def timed_base(elapsed_days: int) -> int:
     """Return the timed EnergyBase term after ``elapsed_days`` full days.
 
-    Full steps are +1000.  The tenth step is capped at 10000, making its
-    actual increment +800; later days remain at 10000.  This is an absolute
-    value, not an accumulated delta, so loading a save cannot drift the curve.
+    Full weekly steps are +500.  The twentieth step is capped at 10000,
+    making its actual increment +300; later days remain at 10000.  This is an
+    absolute value, not an accumulated delta, so loading a save cannot drift
+    the curve.
     """
     if isinstance(elapsed_days, bool) or not isinstance(elapsed_days, int):
         raise TypeError("elapsed_days must be an integer")
