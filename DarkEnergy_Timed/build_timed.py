@@ -146,7 +146,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                 "timed_limit": TIMED_LIMIT,
                 "final_increment": FINAL_STEP,
                 "day_numbering": "elapsed day 0 = first game day; Lua GetDate(DAY) = elapsed day + 1",
-                "additional_terms": "hero, amplifier and grail terms are preserved and are not capped by 10000",
+                "additional_terms": f"hero, amplifier and grail terms are preserved and are not capped by {TIMED_LIMIT}",
                 "schedule": _schedule_json(),
             },
             "installation": "Not installed by this command; original EXE and PAK are unchanged",

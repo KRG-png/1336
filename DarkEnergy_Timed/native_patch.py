@@ -336,13 +336,13 @@ class CaveBuilder:
         self.emit(bytes.fromhex("31d2"))         # xor edx, edx
         self.emit(0xB9, self.imm32(INTERVAL_DAYS))  # mov ecx, 7
         self.emit(bytes.fromhex("f7f1"))           # div ecx
-        self.emit(0x83, 0xF8, full_steps)           # cmp eax, 19
+        self.emit(0x83, 0xF8, full_steps)           # cmp eax, 29
         self.relative(0x77, "capped")               # ja capped
-        self.emit(0x69, 0xC0, self.imm32(STEP))     # imul eax, eax, 500
+        self.emit(0x69, 0xC0, self.imm32(STEP))     # imul eax, eax, 1000
         self.emit(0x05, self.imm32(BASE))           # add eax, 200
         self.relative(0xEB, "store")                # jmp store
         self.label("capped")
-        self.emit(0xB8, self.imm32(TIMED_LIMIT))    # mov eax, 10000
+        self.emit(0xB8, self.imm32(TIMED_LIMIT))    # mov eax, 30000
         self.label("store")
         self.emit(bytes.fromhex("89c5"))         # mov ebp, eax
         self.label("done")

@@ -98,12 +98,13 @@ class NativePatchTests(unittest.TestCase):
         code = CaveBuilder(IMAGE_BASE + 0x2000, layout).build()
         self.assertGreater(len(code), 80)
         self.assertIn(b"\xB9" + struct.pack("<I", 7), code)  # mov ecx, 7
-        self.assertIn(bytes.fromhex("83f813"), code)  # cmp eax, 19
-        self.assertIn(b"\x69\xC0" + struct.pack("<I", 500), code)  # imul eax, eax, 500
+        self.assertIn(bytes.fromhex("83f81d"), code)  # cmp eax, 29
+        self.assertIn(b"\x69\xC0" + struct.pack("<I", 1000), code)  # imul eax, eax, 1000
         self.assertIn(b"\x05" + struct.pack("<I", 200), code)  # add eax, 200
-        self.assertIn(b"\xB8" + struct.pack("<I", 10000), code)  # mov eax, 10000
+        self.assertIn(b"\xB8" + struct.pack("<I", 30000), code)  # mov eax, 30000
         self.assertNotIn(b"\xB9" + struct.pack("<I", 14), code)
-        self.assertNotIn(b"\x69\xC0" + struct.pack("<I", 1000), code)
+        self.assertNotIn(b"\x69\xC0" + struct.pack("<I", 500), code)
+        self.assertNotIn(b"\xB8" + struct.pack("<I", 10000), code)
         self.assertIn(struct.pack("<I", PLAYER_VTABLE), code)
         self.assertIn(struct.pack("<I", WORLD_VTABLE), code)
         self.assertIn(struct.pack("<I", PLAYER_GETTER), code)

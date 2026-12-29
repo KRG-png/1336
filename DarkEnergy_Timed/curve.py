@@ -4,7 +4,7 @@
 
 The native patch replaces only the engine's EnergyBase term.  Hero, building
 and grail terms are deliberately not passed through this module's limit: the
-engine adds them afterwards, so the total pool may exceed 10000.
+engine adds them afterwards, so the total pool may exceed 30000.
 
 ``elapsed_days`` is zero-based: the first day of a new game is 0.  Lua's
 ``GetDate(DAY)`` is one-based, hence ``timed_base_for_lua_day(day)`` subtracts
@@ -14,17 +14,17 @@ one before evaluating the curve.
 from __future__ import annotations
 
 BASE = 200
-STEP = 500
+STEP = 1000
 INTERVAL_DAYS = 7
-TIMED_LIMIT = 10000
-FINAL_STEP = 300
+TIMED_LIMIT = 30000
+FINAL_STEP = 800
 
 
 def timed_base(elapsed_days: int) -> int:
     """Return the timed EnergyBase term after ``elapsed_days`` full days.
 
-    Full weekly steps are +500.  The twentieth step is capped at 10000,
-    making its actual increment +300; later days remain at 10000.  This is an
+    Full weekly steps are +1000.  The thirtieth step is capped at 30000,
+    making its actual increment +800; later days remain at 30000.  This is an
     absolute value, not an accumulated delta, so loading a save cannot drift
     the curve.
     """

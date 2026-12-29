@@ -118,16 +118,17 @@ class NativeCaveEmulationTests(unittest.TestCase):
         expected_by_day = {
             0: 200,
             6: 200,
-            7: 700,
-            13: 700,
-            14: 1200,
-            126: 9200,
-            132: 9200,
-            133: 9700,
-            139: 9700,
-            140: 10000,
-            141: 10000,
-            1000: 10000,
+            7: 1200,
+            13: 1200,
+            14: 2200,
+            196: 28200,
+            202: 28200,
+            203: 29200,
+            209: 29200,
+            210: 30000,
+            211: 30000,
+            217: 30000,
+            1000: 30000,
         }
         for day, expected in expected_by_day.items():
             with self.subTest(day=day):
@@ -166,7 +167,7 @@ class NativeCaveEmulationTests(unittest.TestCase):
             ("wrong world getter", wrong_world_getter),
         ):
             with self.subTest(case=name):
-                actual = self.execute(CAVE_ORIGIN, day=140, mutate=mutate)
+                actual = self.execute(CAVE_ORIGIN, day=210, mutate=mutate)
                 self.assert_original_registers_and_flags(reference, actual)
                 self.assertEqual(
                     actual.reg_read(x86.UC_X86_REG_EBP),
@@ -185,10 +186,10 @@ class NativeCaveEmulationTests(unittest.TestCase):
         report = verify_target(source, make_layout(source))
         self.assertEqual(report["status"], "static-layout-and-synthetic-x86-cave-emulation-passed")
         schedule = {row["elapsed_day"]: row["energy_base"] for row in report["schedule"]}
-        self.assertEqual(schedule[7], 700)
-        self.assertEqual(schedule[133], 9700)
-        self.assertEqual(schedule[140], 10000)
-        self.assertEqual(report["schedule"][-1]["energy_base"], 10000)
+        self.assertEqual(schedule[7], 1200)
+        self.assertEqual(schedule[203], 29200)
+        self.assertEqual(schedule[210], 30000)
+        self.assertEqual(report["schedule"][-1]["energy_base"], 30000)
         self.assertIn("wrong_world_getter", report["fallbacks"])
         self.assertFalse(report["runtime_tested"])
 
