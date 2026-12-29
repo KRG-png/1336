@@ -7,6 +7,8 @@ param(
 # Read-only evidence collector for the RMG neutral-placement investigation.
 # It does not modify the game, archives, executable, or UserMODs.
 # It writes only a new evidence folder and ZIP under OutputRoot.
+# Windows PowerShell 5.1 compatible: do not combine Split-Path -LiteralPath
+# with -Parent or -Leaf; use System.IO.Path and stream extraction instead.
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -106,7 +108,9 @@ foreach ($archive in $archives) {
 if ($archives.Count -eq 0) { $report += "  None found" }
 $report += ""
 
+$archiveIndex = 0
 foreach ($archive in $archives) {
+    $archiveIndex++
     $zip = $null
     try {
         $zip = [System.IO.Compression.ZipFile]::OpenRead($archive.FullName)
@@ -129,23 +133,30 @@ foreach ($archive in $archives) {
         $safeArchiveName = ConvertTo-SafeName $archive.Name
         $archiveOut = Join-Path $filesRoot ("archive_{0:D3}_{1}" -f $archiveIndex, $safeArchiveName)
         foreach ($path in $selectedPaths) {
-            $destination = Join-Path $archiveOut ($path.Replace("/", "\"))
-            $parent = Split-Path -LiteralPath $destination -Parent
-            $null = New-Item -ItemType Directory -Force -Path $parent
+            $sourceStream = $null
+            $destinationStream = $null
             try {
-                [System.IO.Compression.ZipFileExtensions]::ExtractToFile($lookup[$path], $destination, $true)
+                $destination = [System.IO.Path]::Combine($archiveOut, $path.Replace("/", "\"))
+                $parent = [System.IO.Path]::GetDirectoryName($destination)
+                $null = [System.IO.Directory]::CreateDirectory($parent)
+                $sourceStream = $lookup[$path].Open()
+                $destinationStream = [System.IO.File]::Create($destination)
+                $sourceStream.CopyTo($destinationStream)
                 $extractedCount++
                 if ($required.ContainsKey($path)) {
                     if (-not $foundSources.ContainsKey($path)) { $foundSources[$path] = @() }
                     $foundSources[$path] += $archive.FullName
                 }
             } catch {
-                $report += "EXTRACTION ERROR: $($archive.FullName) :: $path :: $($_.Exception.Message)"
+                $report += "EXTRACTION ERROR: $($archive.FullName) :: $path :: $($_.Exception.Message) :: $($_.InvocationInfo.PositionMessage)"
+            } finally {
+                if ($destinationStream) { $destinationStream.Dispose() }
+                if ($sourceStream) { $sourceStream.Dispose() }
             }
         }
         $report += "Extracted from [$archiveIndex] $($archive.Name): $($selectedPaths.Count) selected files"
     } catch {
-        $report += "ARCHIVE ERROR: $($archive.FullName) :: $($_.Exception.Message)"
+        $report += "ARCHIVE ERROR: $($archive.FullName) :: $($_.Exception.Message) :: $($_.InvocationInfo.PositionMessage)"
     } finally {
         if ($zip) { $zip.Dispose() }
     }
@@ -177,11 +188,11 @@ foreach ($base in $looseBases) {
             $isRmgText = $path.StartsWith("RMG/", [System.StringComparison]::OrdinalIgnoreCase) -and
                 $path -match "\.(xdb|txt|lua|xml)$"
             if (-not ($isRequired -or $isRmgText)) { continue }
-            $safeBaseName = ConvertTo-SafeName (Split-Path -LiteralPath $basePath -Leaf)
+            $safeBaseName = ConvertTo-SafeName ([System.IO.Path]::GetFileName($basePath))
             $destination = Join-Path $filesRoot "loose_${looseIndex}_${safeBaseName}"
-            $destination = Join-Path $destination ($path.Replace("/", "\"))
-            $parent = Split-Path -LiteralPath $destination -Parent
-            $null = New-Item -ItemType Directory -Force -Path $parent
+            $destination = [System.IO.Path]::Combine($destination, $path.Replace("/", "\"))
+            $parent = [System.IO.Path]::GetDirectoryName($destination)
+            $null = [System.IO.Directory]::CreateDirectory($parent)
             try {
                 Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
                 $extractedCount++
