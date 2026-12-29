@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "cave_va": "0x11d9000",
+  "entry_va": "0x11d9000",
+  "size": 232,
+  "ret_offset": 191,
+  "sha256": "e8ec3a17c7807940f37d0e3c3027a36c59a0fcd8fb63712e1977d5c6aac8bfd4",
+  "hex": "5589e553565783ec3889cbff750889d9e85bdfacff89c785ff0f849700000089d9e88ad3acff89c631db83fb060f8d830000008b049dd0901d018b0c0685c9746f894df08d4f188b013b4104740bb8c2901d0150e8b74731ff6bcb0c81c19099fd00e8e9ae5eff508d4f18e8804731ffb8c6901d01508d4f18e8924731ff837df0007e0eb8cc901d01508d4f18e87e4731ff6a0a8d45d050ff75f0ff153ca3e00083c40c8d45d0508d4f18e8604731ff43e974ffffff89f883c4385f5e5b5dc204000a0000003a00200000002b0000000400000008000000100000000c0000001400000018000000",
+  "source": "cave.asm",
+  "assembler": "Keystone 0.9.2 x86-32 Intel syntax",
+  "notes": "Hook at entry; read-only UTF-16 data and six accessor-relative offsets follow ret 4. Addresses are valid only for target.json EXE and PE layout."
+}

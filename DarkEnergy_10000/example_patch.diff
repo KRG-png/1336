@@ -1,0 +1,34 @@
+# Пример правки внутри GameMechanics/RPGStats/DefaultStats.xdb
+# (файл берётся из data/a2p1-data.pak игры Tribes of the East 3.1)
+#
+# Ваниль ToE 3.1 (как в 2.1): база 250, бонус героя удвоен, столп костей +20.
+# В старых гайдах встречается база 200 — это data.pak базовой игры 1.0,
+# для 3.1 он не подходит. Сборщик меняет ЛЮБОЕ исходное значение на 10000.
+#
+# --- Ваниль (ToE 3.1) ---
+# <EnergyBase>250</EnergyBase>
+# <EnergyPerNecromancerLevel>2</EnergyPerNecromancerLevel>
+# <EnergyPerNecromancyAmplifier>20</EnergyPerNecromancyAmplifier>
+# <EnergyForGrailBuilding>150</EnergyForGrailBuilding>
+# <CreaturePowerPointsForOneEnergy>25</CreaturePowerPointsForOneEnergy>
+# <NecroPendant_CreatureCostDisountPercents>10</NecroPendant_CreatureCostDisountPercents>
+#
+# --- Мод DarkEnergy_10000 (обычный режим) ---
+# <EnergyBase>10000</EnergyBase>
+# <EnergyPerNecromancerLevel>2</EnergyPerNecromancerLevel>
+# <EnergyPerNecromancyAmplifier>20</EnergyPerNecromancyAmplifier>
+# <EnergyForGrailBuilding>150</EnergyForGrailBuilding>
+# <CreaturePowerPointsForOneEnergy>25</CreaturePowerPointsForOneEnergy>
+# <NecroPendant_CreatureCostDisountPercents>10</NecroPendant_CreatureCostDisountPercents>
+#
+# --- Мод DarkEnergy_10000_strict (строгий лимит, --strict-cap) ---
+# <EnergyBase>10000</EnergyBase>
+# <EnergyPerNecromancerLevel>0</EnergyPerNecromancerLevel>
+# <EnergyPerNecromancyAmplifier>0</EnergyPerNecromancyAmplifier>
+# <EnergyForGrailBuilding>0</EnergyForGrailBuilding>
+#
+# Формула пула тёмной энергии:
+#   Пул = EnergyBase + бонус героев + бонус зданий (столпы костей, Грааль)
+# Обычный режим: 10000 + бонусы. Строгий: всегда ровно 10000.
+# Пул общий на всех героев игрока и полностью восстанавливается в начале недели.
+# Цена поднятия существа = Сила существа / 25 (CreaturePowerPointsForOneEnergy).

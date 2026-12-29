@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "package_zip_sha256": "SEE_THE_EXTERNAL_SHA256_SIDECAR",
+  "combined_exe_sha256": "1347287ac219a02fbb514ac89a9ed116417d279fece63cebbb45eff96490e388",
+  "test_date_utc": "",
+  "private_lan_description": "",
+  "server_permission_confirmed": false,
+  "players": [
+    {
+      "name": "PC1",
+      "preflight_report": "preflight-PC1.json",
+      "preflight_status": "not_run"
+    },
+    {
+      "name": "PC2",
+      "preflight_report": "preflight-PC2.json",
+      "preflight_status": "not_run"
+    }
+  ],
+  "identical_game_data_confirmed": false,
+  "launcher_allowed_mod_confirmed": false,
+  "steps": [
+    {
+      "id": "join_private_lan",
+      "status": "not_run",
+      "expected": "Host and client join without kick, crash, or desync",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "artifact_tooltips",
+      "status": "not_run",
+      "expected": "Artifact descriptions and bonuses render on every PC",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "lua_day_1",
+      "status": "not_run",
+      "expected": "Timed term 200 plus each player's ordinary bonuses; record current pool and cap",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "lua_day_8",
+      "status": "not_run",
+      "expected": "Timed term 1200 plus ordinary bonuses after the first weekly boundary; compare identical heroes/builds",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "spend_and_refill",
+      "status": "not_run",
+      "expected": "Spending, clamp, and refill remain synchronized; do not assume immediate current-pool refill",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "save_load_reconnect",
+      "status": "not_run",
+      "expected": "No energy duplication/loss, kick, crash, or desync around Lua days 7/8 and reconnect if supported",
+      "actual": "",
+      "evidence": ""
+    },
+    {
+      "id": "later_cap_optional",
+      "status": "not_run",
+      "expected": "Using a legitimate test scenario: Lua day 204 = 29200; Lua day 211 = 30000 with final +800; Lua day 218 remains 30000",
+      "actual": "",
+      "evidence": ""
+    }
+  ],
+  "desync_observed": null,
+  "crashes_or_kicks": null,
+  "result": "not_run",
+  "network_validated": false,
+  "ready_for_public_server": false,
+  "notes": "One PC is insufficient for the host+client test. Do not mark network_validated=true without evidence from at least two Windows PCs."
+}
