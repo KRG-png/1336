@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "package": "H5_Game_Combined_LAN_TEST_PACK",
+  "status": "LAN_TEST_ONLY_NOT_NETWORK_VALIDATED",
+  "candidate": {
+    "file": "H5_Game_Combined_EXPERIMENTAL_NOT_READY.exe",
+    "sha256": "1347287ac219a02fbb514ac89a9ed116417d279fece63cebbb45eff96490e388",
+    "size": 13090816,
+    "original_exe_sha256": "d35af89615857b2c313c06abb238c6af8033f75d4c64fe101a2d8f84a91e6c21",
+    "original_exe_size": 13089792,
+    "sections": [
+      {"name": ".h5art", "va": 18714624, "size": 232},
+      {"name": ".h5timed", "va": 18718720, "size": 156}
+    ]
+  },
+  "components": {
+    "artifact_exe_sha256": "fd1ded46ec607e0a9be6f905fc2864f1dcc1d83f2b0112695c6888e51024f5cc",
+    "timed_only_exe_sha256": "4bfe1329c03763197779d0fa5844597c6f2a659ddded597b1c600bab23ed453c"
+  },
+  "curve": {
+    "base": 200,
+    "step": 1000,
+    "interval_elapsed_days": 7,
+    "timed_limit": 30000,
+    "final_increment": 800,
+    "checks": [
+      {"elapsed_day": 0, "lua_day": 1, "timed_base": 200},
+      {"elapsed_day": 7, "lua_day": 8, "timed_base": 1200},
+      {"elapsed_day": 203, "lua_day": 204, "timed_base": 29200},
+      {"elapsed_day": 210, "lua_day": 211, "timed_base": 30000, "increment": 800},
+      {"elapsed_day": 217, "lua_day": 218, "timed_base": 30000}
+    ]
+  },
+  "offline_validation": {
+    "status": "user_reported_working",
+    "reported_on": "2026-12-19",
+    "details": "The user reported that both artifact descriptions and Dark Energy work offline with the combined EXE. This is a user report, not independent runtime proof saved in the repository."
+  },
+  "network_validation": {
+    "status": "not_tested",
+    "lan_tested": false,
+    "public_server_tested": false,
+    "desync_tested": false,
+    "ready": false
+  },
+  "requirements": {
+    "private_lan_only": true,
+    "server_permission_required": true,
+    "identical_combined_sha256_all_players": true,
+    "identical_game_data_all_players": true,
+    "minimum_windows_pcs_for_multiplayer_test": 2,
+    "anti_cheat_bypass": false
+  }
+}

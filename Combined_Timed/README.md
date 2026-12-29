@@ -24,7 +24,7 @@ artifact tooltip и timed Dark Energy были собраны как **два н
 - `.h5timed`: VA `0x11da000`, 156 bytes; its hook targets this new address.
 - Timed curve: start `200`, `+1000` every seven elapsed days, timed cap `30000`; elapsed day 203 / Lua day 204 gives `29200`, elapsed day 210 / Lua day 211 gives `30000` with final `+800`, then flat.
 
-**Status remains EXPERIMENTAL_NOT_READY.** Static integration checks and synthetic x86 emulation passed, but the combined EXE has not been run in Windows/Pioneer here. The user's report that artifact descriptions work applies to the separate artifact candidate; the combined file still needs an in-game check.
+**Status remains EXPERIMENTAL_NOT_READY.** Static integration checks and synthetic x86 emulation passed. The user subsequently reported that both artifact descriptions and Dark Energy work offline with the combined EXE; this is a user report, not independent runtime proof collected here. Multiplayer remains untested.
 
 ## What to test on Windows
 
@@ -37,6 +37,17 @@ artifact tooltip и timed Dark Energy были собраны как **два н
 
 Do not use the combined candidate for online play until launcher/anti-cheat compatibility and multiplayer behavior are validated. Every participant would need identical game data.
 
+## Private-LAN test pack
+
+- ZIP: `H5_Game_Combined_LAN_TEST_PACK.zip` in the repository root.
+- Size: `5,576,668` bytes.
+- SHA-256: `f787ab9bbf2d14226ce8cd12380c9830e9e6c81780db345d6a192c6efacfc713`.
+- External sidecar: `H5_Game_Combined_LAN_TEST_PACK.zip.sha256`.
+- Contents: the combined EXE, manifest, offline preflight, LAN instructions, report template, and per-file hashes. No original EXE, PAK, saves, or credentials are included.
+- Instructions: [`network/README_LAN_TEST.md`](network/README_LAN_TEST.md).
+
+The user selected a private-LAN test and reported that only one Windows PC is currently available. Therefore the pack is prepared, but the required host+client test has **not** been performed and needs at least two Windows PCs. It is not public-server preparation and does not bypass launcher/anti-cheat.
+
 ## Reproducible build and verification
 
 Run from the repository root with the confirmed original EXE:
@@ -45,6 +56,7 @@ Run from the repository root with the confirmed original EXE:
 py -3 Combined_Timed\build_combined.py --source C:\path\original\H5_Game.exe --output Combined_Timed\build\combined.exe --report Combined_Timed\build\report.json
 py -3 Combined_Timed\verify_combined.py --source C:\path\original\H5_Game.exe --candidate H5_Game_Combined_EXPERIMENTAL_NOT_READY.exe
 py -3 Combined_Timed\verify_combined.py --source C:\path\original\H5_Game.exe --candidate Combined_Timed\build\combined.exe
+py -3 Combined_Timed\build_network_pack.py --output Combined_Timed\build\lan-pack.zip --sha256-output Combined_Timed\build\lan-pack.zip.sha256
 ```
 
 Existing output/report files are never overwritten. `target.json` pins the original, both intermediate candidates, combined output, every component source/config hash, section layout, and curve constants. The builder refuses hash mismatches, unexpected byte differences, an invalid PE layout, or overwrite attempts.
@@ -55,9 +67,10 @@ py -3 -m unittest discover -s Combined_Timed\tests -v
 
 Current results:
 
-- **8/8 combined integration tests passed**, including the regression proving that each separate candidate lacks the other patch.
+- **15/15 Combined_Timed tests passed**: 8/8 combined integration and 7/7 network-pack/preflight tests.
 - **30/30 timed**, **20/20 artifact**, and **9/9 legacy static** component tests passed.
 - Real target timed cave was emitted at combined VA `0x11da000` and passed synthetic Unicorn execution, register/flag preservation, curve boundaries, and six fallback cases.
 - Independent combined rebuild matched byte-for-byte; `verify_combined.py` reports `byte_for_byte_match: true`.
+- Independent LAN ZIP rebuild matched byte-for-byte and the package hash is pinned in `tests/test_network_pack.py`.
 
 These checks do not prove real CPlayer/CWorld dispatch, current-pool refill, save/load, launcher compatibility, multiplayer, or visible gameplay.
