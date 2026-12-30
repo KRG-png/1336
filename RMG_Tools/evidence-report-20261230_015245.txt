@@ -1,0 +1,234 @@
+﻿RMG evidence collector - read-only
+Created: 2026-12-30T01:52:45.2941297+03:00
+Game root: D:\Games\Heroes V online
+Map: D:\Games\Heroes V online\Data\RMGTemp\CurrentMap\map.xdb
+
+Map baseline:
+  Seed: 1798560000
+  Template: /RMG/Templates/S6-11P2-8Z8K2.4a.xdb#xpointer(/RMGTemplate)
+  AdvMapMonster objects: 372
+  Unique monster positions: 372
+  Army slots including AdditionalStacks: 770
+  Required direct XDB paths: 71
+
+Archives (UserMODs and Data):
+  [1] D:\Games\Heroes V online\Data\a2p1-data.pak
+      Size: 13791897 bytes
+      SHA256: BA4FABBD4CB74F92964447371603EADDF60963812A6714CEF2E64AE85835779F
+  [2] D:\Games\Heroes V online\Data\a2p1-texts.pak
+      Size: 119196 bytes
+      SHA256: 6D3E870F23B3AD08A140B762DBCD27258AE810E8EC98EE4F7735A94C473A41C5
+  [3] D:\Games\Heroes V online\Data\A2p2-data.pak
+      Size: 1445 bytes
+      SHA256: 6C2A835B3F3F83359171FE8051C8E138314EC6F266FCA5FDC4CDD6D947BC6204
+  [4] D:\Games\Heroes V online\Data\data.pak
+      Size: 1491728984 bytes
+      SHA256: DB643080DE4EC491129C3355C5F3FBB3E8826B7CA2223EC5D614CBDE7F03A3B2
+  [5] D:\Games\Heroes V online\Data\sound.pak
+      Size: 130049368 bytes
+      SHA256: 897DBADE33AC10413E5D5D1D23645239F093C127DEF7F5DD2CB33C8A3D81F22E
+  [6] D:\Games\Heroes V online\Data\soundsfx.pak
+      Size: 213204803 bytes
+      SHA256: FCF1F6722D47D875E884D9C98F55AC3194986A0839FA5402C381F19B8E0592CC
+  [7] D:\Games\Heroes V online\Data\texts.pak
+      Size: 5347209 bytes
+      SHA256: 51893602FDB7B489691A1D75FB586B2A36D7FBB67FF5C7A76F9342180AE5C150
+  [8] D:\Games\Heroes V online\UserMODs\all_campaigns.cutscenes.h5u
+      Size: 284788400 bytes
+      SHA256: 4846EE9A6748E46BDDDD6DFB49F766EA9B6497315C23131A9336A9713144CF27
+  [9] D:\Games\Heroes V online\UserMODs\all_campaigns.data.h5u
+      Size: 23427073 bytes
+      SHA256: E08E34F5A2F80BAE5D6005625C63FA3C3207A42B51E2460A1D4A2F292EF294F3
+  [10] D:\Games\Heroes V online\UserMODs\all_campaigns.dialogscenes_ru.h5u
+      Size: 99881868 bytes
+      SHA256: 1862B62FA31E4371268EEE793B9BB88145B86EC18FBDFDC0EDFCA9DB52AE6EBA
+  [11] D:\Games\Heroes V online\UserMODs\all_campaigns.texts_ru.h5u
+      Size: 1146809 bytes
+      SHA256: CFF67C8F45F7044A2E33973F22EE16C8C6E33A81D6F7AC0337024DD7C9B07500
+  [12] D:\Games\Heroes V online\UserMODs\MainMenu_anim_H5.h5u
+      Size: 3705779 bytes
+      SHA256: CE4690AF14812E0A81E8BAC36022120AB0937CD273EE083B4D6BE5CA17416A4C
+  [13] D:\Games\Heroes V online\UserMODs\Necromancy_25_50_75_100.h5u
+      Size: 19496 bytes
+      SHA256: FD794B3E127A4FEB48C1B433A5E843C6C0E823FBA3F685BDB043534259233B15
+
+Extracted from [1] a2p1-data.pak: 303 selected files
+Extracted from [2] a2p1-texts.pak: 18 selected files
+Extracted from [3] A2p2-data.pak: 0 selected files
+Extracted from [4] data.pak: 93 selected files
+Extracted from [5] sound.pak: 0 selected files
+Extracted from [6] soundsfx.pak: 0 selected files
+Extracted from [7] texts.pak: 86 selected files
+Extracted from [8] all_campaigns.cutscenes.h5u: 0 selected files
+Extracted from [9] all_campaigns.data.h5u: 0 selected files
+Extracted from [10] all_campaigns.dialogscenes_ru.h5u: 0 selected files
+Extracted from [11] all_campaigns.texts_ru.h5u: 0 selected files
+Extracted from [12] MainMenu_anim_H5.h5u: 0 selected files
+Extracted from [13] Necromancy_25_50_75_100.h5u: 0 selected files
+
+Required-path resolution:
+  FOUND: GameMechanics/RefTables/RMGPresetTable.xdb
+    D:\Games\Heroes V online\Data\a2p1-data.pak
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Combat_Mage.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Djinn_Vizier.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Giant.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Master_Genie.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Rakshasa.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Rakshasa_Kshatri.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Storm_Lord.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Academy/Titan.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Acidic_Hydra.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Black_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Black_Rider.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Deep_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Hydra.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Matriarch.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Matron.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Minotaur_Captain.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Red_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Rider.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dungeon/Shadow_Mistress.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Battlerager.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Fire_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Flame_Keeper.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Flame_Mage.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Harpooner.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Lava_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Magma_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Thane.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Tunder_Thane.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Dwarf/Warlord.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Angel.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Archangel.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Cavalier.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Cleric.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Priest.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Renegates/Champion.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Haven/Renegates/Seraph.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Arch_Demon.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/ArchDevil.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Hellmare.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Horned_Leaper.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Nightmare.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Pit_Spawn.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Inferno/Succubus_Seducer.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Alt_upgrade/Banshee.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Alt_upgrade/Horror_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Alt_upgrade/Lich_Master.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Alt_upgrade/Nosferatu.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Bone_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Demilich.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Necropolis/Vampire.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Neutral/Air_Elemental.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Neutral/Manticore.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Neutral/Mummy.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Neutral/Phoenix.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Alt_upgrade/Anger_Treant.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Alt_upgrade/High_Druid.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Alt_upgrade/Rainbow_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Alt_upgrade/White_Unicorn.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Gold_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Green_Dragon.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/Unicorn.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Preserve/War_Unicorn.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Bloodeyed_Cyclop.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Chieftain.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Hag.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Paokai.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Untamed_Cyclop.(AdvMapMonsterShared).xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: MapObjects/Stronghold/Wyvern.xdb
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: RMG/Params/Default.xdb
+    D:\Games\Heroes V online\Data\a2p1-data.pak
+    D:\Games\Heroes V online\Data\data.pak
+  FOUND: RMG/Templates/S6-11P2-8Z8K2.4a.xdb
+    D:\Games\Heroes V online\Data\data.pak
+Missing required count: 0
+Total extracted files: 500
+
+UserMODs inventory:
+  all_campaigns.cutscenes.h5u | 284788400 bytes
+  all_campaigns.data.h5u | 23427073 bytes
+  all_campaigns.dialogscenes_ru.h5u | 99881868 bytes
+  all_campaigns.texts_ru.h5u | 1146809 bytes
+  MainMenu_anim_H5.h5u | 3705779 bytes
+  Necromancy_25_50_75_100.h5u | 19496 bytes
+
+Executable evidence:
+  candidate: D:\Games\Heroes V online\Bin\H5_Game.exe
+    Size: 13089792 bytes
+    SHA256: D35AF89615857B2C313C06ABB238C6AF8033F75D4C64FE101A2D8F84A91E6C21
+  RUNNING PROCESS: D:\Games\Heroes V online\Bin\H5_Game_Combined_EXPERIMENTAL_NOT_READY.exe
+    Size: 13090816 bytes
+    SHA256: 1347287AC219A02FBB514AC89A9ED116417D279FECE63CEBBB45EFF96490E388
+  candidate: D:\Games\Heroes V online\BinDM\H5_Game.exe
+    Size: 12931584 bytes
+    SHA256: 6D5E2843F93E1B6B0023C840342037B9231A74892F1A13E05028AE458660A185

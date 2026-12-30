@@ -1,0 +1,36 @@
+test_conflicting_versions_fail_closed (test_build_shared_map.BuildSharedMapTests.test_conflicting_versions_fail_closed) ... ok
+test_exact_lookup_and_identical_duplicates (test_build_shared_map.BuildSharedMapTests.test_exact_lookup_and_identical_duplicates) ... ok
+test_missing_and_wrong_root_fail_closed (test_build_shared_map.BuildSharedMapTests.test_missing_and_wrong_root_fail_closed) ... ok
+test_parent_href_is_rejected (test_build_shared_map.BuildSharedMapTests.test_parent_href_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
+{
+  "output": "/tmp/tmpi4sf0o1n/evidence/shared-map.json",
+  "monster_records": 0,
+  "missing": 0,
+  "conflicts": 1,
+  "object_records": null,
+  "object_missing": null,
+  "object_conflicts": null
+}
+{
+  "output": "/tmp/tmp0khha85s/evidence/shared-map.json",
+  "monster_records": 1,
+  "missing": 0,
+  "conflicts": 0,
+  "object_records": 2,
+  "object_missing": 0,
+  "object_conflicts": 0
+}
+{
+  "output": "/tmp/tmp1mqovsz2/evidence/shared-map.json",
+  "monster_records": 0,
+  "missing": 0,
+  "conflicts": 1,
+  "object_records": null,
+  "object_missing": null,
+  "object_conflicts": null
+}

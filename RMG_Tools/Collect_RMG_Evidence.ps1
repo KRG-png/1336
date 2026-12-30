@@ -1,12 +1,17 @@
 param(
     [string]$GameRoot = (Get-Location).Path,
     [string]$MapPath = "",
-    [string]$OutputRoot = $env:USERPROFILE
+    [string]$OutputRoot = $env:USERPROFILE,
+    [switch]$AllObjectShared,
+    [switch]$IncludeCurrentMap
 )
 
 # Read-only evidence collector for the RMG neutral-placement investigation.
 # It does not modify the game, archives, executable, or UserMODs.
 # It writes only a new evidence folder and ZIP under OutputRoot.
+# Optional switches:
+#   -AllObjectShared   also extract every object Shared XDB for footprint checks
+#   -IncludeCurrentMap copy map.xdb, terrain, minimap, and map-tag evidence
 # Windows PowerShell 5.1 compatible: do not combine Split-Path -LiteralPath
 # with -Parent or -Leaf; use System.IO.Path and stream extraction instead.
 
@@ -25,6 +30,12 @@ function ConvertTo-SafeName([string]$Value) {
     return ($Value -replace "[^A-Za-z0-9_.-]", "_")
 }
 
+function Read-XmlText([System.Xml.XmlNode]$Node, [string]$XPath) {
+    $selected = $Node.SelectSingleNode($XPath)
+    if ($null -eq $selected) { return "" }
+    return $selected.InnerText
+}
+
 $GameRoot = (Resolve-Path -LiteralPath $GameRoot).Path
 $OutputRoot = (Resolve-Path -LiteralPath $OutputRoot).Path
 if (-not $MapPath) {
@@ -33,6 +44,7 @@ if (-not $MapPath) {
 if (-not (Test-Path -LiteralPath $MapPath -PathType Leaf)) {
     throw "Map not found: $MapPath. Pass its location with -MapPath."
 }
+$MapPath = (Resolve-Path -LiteralPath $MapPath).Path
 
 $stamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $outDir = Join-Path $OutputRoot "RMG_evidence_$stamp"
@@ -58,17 +70,57 @@ foreach ($node in $hrefNodes) {
 $required["RMG/Params/Default.xdb"] = $true
 $required["GameMechanics/RefTables/RMGPresetTable.xdb"] = $true
 
+# Keep the original 71 direct requirements separate from the optional, much
+# larger footprint set. This preserves the meaning of the original report.
+$objectSharedPaths = @{}
+if ($AllObjectShared) {
+    $allSharedNodes = @($mapXml.SelectNodes("/AdvMapDesc/objects/Item/*/Shared"))
+    foreach ($node in $allSharedNodes) {
+        $path = ConvertTo-GamePath ($node.GetAttribute("href"))
+        if ($path.EndsWith(".xdb", [System.StringComparison]::OrdinalIgnoreCase)) {
+            $objectSharedPaths[$path] = $true
+        }
+    }
+}
+
 $monsters = @($mapXml.SelectNodes("//AdvMapMonster"))
 $positions = @{}
 $slotCount = 0
+$armyRows = @()
 foreach ($monster in $monsters) {
     $x = $monster.SelectSingleNode("Pos/x").InnerText
     $y = $monster.SelectSingleNode("Pos/y").InnerText
     $floor = $monster.SelectSingleNode("Floor").InnerText
     $positions["$x,$y,$floor"] = $true
+
+    $sharedHref = ""
+    $sharedNode = $monster.SelectSingleNode("Shared")
+    if ($null -ne $sharedNode) { $sharedHref = $sharedNode.GetAttribute("href") }
+    $objectId = ""
+    if ($null -ne $monster.ParentNode) { $objectId = $monster.ParentNode.GetAttribute("id") }
+    $armyRows += [pscustomobject]@{
+        ObjectId = $objectId; X = $x; Y = $y; Z = (Read-XmlText $monster "Pos/z"); Floor = $floor
+        SharedHref = $sharedHref; SlotIndex = 0; Creature = ""; Mode = "Custom"
+        Custom = (Read-XmlText $monster "Custom"); Amount = (Read-XmlText $monster "Amount")
+        Amount2 = (Read-XmlText $monster "Amount2")
+    }
     $slotCount++
-    $slotCount += @($monster.SelectNodes("AdditionalStacks/Item")).Count
+
+    $additional = @($monster.SelectNodes("AdditionalStacks/Item"))
+    for ($additionalIndex = 0; $additionalIndex -lt $additional.Count; $additionalIndex++) {
+        $stack = $additional[$additionalIndex]
+        $armyRows += [pscustomobject]@{
+            ObjectId = $objectId; X = $x; Y = $y; Z = (Read-XmlText $monster "Pos/z"); Floor = $floor
+            SharedHref = $sharedHref; SlotIndex = ($additionalIndex + 1)
+            Creature = (Read-XmlText $stack "Creature"); Mode = "CustomAmount"
+            Custom = (Read-XmlText $stack "CustomAmount"); Amount = (Read-XmlText $stack "Amount")
+            Amount2 = (Read-XmlText $stack "Amount2")
+        }
+    }
+    $slotCount += $additional.Count
 }
+$armyCsvPath = Join-Path $outDir "army-slots.csv"
+@($armyRows) | Export-Csv -LiteralPath $armyCsvPath -NoTypeInformation -Encoding UTF8
 $seedNode = $mapXml.SelectSingleNode("//sRMGProps/RMGstartseed")
 $templateNode = $mapXml.SelectSingleNode("//sRMGProps/InitialParams/Template")
 $report += "Map baseline:"
@@ -78,6 +130,18 @@ $report += "  AdvMapMonster objects: $($monsters.Count)"
 $report += "  Unique monster positions: $($positions.Count)"
 $report += "  Army slots including AdditionalStacks: $slotCount"
 $report += "  Required direct XDB paths: $($required.Count)"
+$report += "  Object Shared paths selected: $($objectSharedPaths.Count)"
+$report += "  AllObjectShared switch: $AllObjectShared"
+$report += "  IncludeCurrentMap switch: $IncludeCurrentMap"
+$report += "  Map SHA256: $((Get-FileHash -LiteralPath $MapPath -Algorithm SHA256).Hash)"
+$mapDirectory = [System.IO.Path]::GetDirectoryName($MapPath)
+$terrainPath = Join-Path $mapDirectory "GroundTerrain.bin"
+if (Test-Path -LiteralPath $terrainPath -PathType Leaf) {
+    $terrainFile = Get-Item -LiteralPath $terrainPath
+    $report += "  Terrain bytes: $($terrainFile.Length)"
+    $report += "  Terrain SHA256: $((Get-FileHash -LiteralPath $terrainPath -Algorithm SHA256).Hash)"
+}
+$report += "  Army slot CSV: $armyCsvPath (primary Creature is inherited; use SharedHref)"
 $report += ""
 
 $archives = @()
@@ -90,6 +154,7 @@ foreach ($directoryName in @("UserMODs", "Data")) {
 }
 $archives = @($archives | Sort-Object FullName -Unique)
 $foundSources = @{}
+$foundObjectShared = @{}
 $archiveIndex = 0
 $extractedCount = 0
 
@@ -125,9 +190,10 @@ foreach ($archive in $archives) {
         $selectedPaths = @($lookup.Keys | Where-Object {
             $path = $_
             $isRequired = $required.ContainsKey($path)
+            $isObjectShared = $objectSharedPaths.ContainsKey($path)
             $isRmgText = $path.StartsWith("RMG/", [System.StringComparison]::OrdinalIgnoreCase) -and
                 $path -match "\.(xdb|txt|lua|xml)$"
-            $isRequired -or $isRmgText
+            $isRequired -or $isObjectShared -or $isRmgText
         } | Sort-Object)
 
         $safeArchiveName = ConvertTo-SafeName $archive.Name
@@ -146,6 +212,10 @@ foreach ($archive in $archives) {
                 if ($required.ContainsKey($path)) {
                     if (-not $foundSources.ContainsKey($path)) { $foundSources[$path] = @() }
                     $foundSources[$path] += $archive.FullName
+                }
+                if ($objectSharedPaths.ContainsKey($path)) {
+                    if (-not $foundObjectShared.ContainsKey($path)) { $foundObjectShared[$path] = @() }
+                    $foundObjectShared[$path] += $archive.FullName
                 }
             } catch {
                 $report += "EXTRACTION ERROR: $($archive.FullName) :: $path :: $($_.Exception.Message) :: $($_.InvocationInfo.PositionMessage)"
@@ -185,9 +255,10 @@ foreach ($base in $looseBases) {
             $relative = $file.FullName.Substring($basePath.Length).TrimStart([char]'\').Replace('\', '/')
             $path = ConvertTo-GamePath $relative
             $isRequired = $required.ContainsKey($path)
+            $isObjectShared = $objectSharedPaths.ContainsKey($path)
             $isRmgText = $path.StartsWith("RMG/", [System.StringComparison]::OrdinalIgnoreCase) -and
                 $path -match "\.(xdb|txt|lua|xml)$"
-            if (-not ($isRequired -or $isRmgText)) { continue }
+            if (-not ($isRequired -or $isObjectShared -or $isRmgText)) { continue }
             $safeBaseName = ConvertTo-SafeName ([System.IO.Path]::GetFileName($basePath))
             $destination = Join-Path $filesRoot "loose_${looseIndex}_${safeBaseName}"
             $destination = [System.IO.Path]::Combine($destination, $path.Replace("/", "\"))
@@ -200,9 +271,28 @@ foreach ($base in $looseBases) {
                     if (-not $foundSources.ContainsKey($path)) { $foundSources[$path] = @() }
                     $foundSources[$path] += $file.FullName
                 }
+                if ($isObjectShared) {
+                    if (-not $foundObjectShared.ContainsKey($path)) { $foundObjectShared[$path] = @() }
+                    $foundObjectShared[$path] += $file.FullName
+                }
             } catch {
                 $report += "LOOSE FILE ERROR: $($file.FullName) :: $($_.Exception.Message)"
             }
+        }
+    }
+}
+
+$copiedCurrentMap = @()
+if ($IncludeCurrentMap) {
+    $currentMapOut = Join-Path $outDir "CurrentMap"
+    $null = New-Item -ItemType Directory -Force -Path $currentMapOut
+    Copy-Item -LiteralPath $MapPath -Destination (Join-Path $currentMapOut "map.xdb") -Force
+    $copiedCurrentMap += "map.xdb"
+    foreach ($name in @("GroundTerrain.bin", "minimap_floor_01.dds", "minimap_floor_01.xdb", "map-tag.xdb")) {
+        $source = Join-Path $mapDirectory $name
+        if (Test-Path -LiteralPath $source -PathType Leaf) {
+            Copy-Item -LiteralPath $source -Destination (Join-Path $currentMapOut $name) -Force
+            $copiedCurrentMap += $name
         }
     }
 }
@@ -220,6 +310,30 @@ foreach ($path in @($required.Keys | Sort-Object)) {
     }
 }
 $report += "Missing required count: $($missing.Count)"
+$missingObjectShared = @()
+$objectSharedRows = @()
+$report += "Object Shared footprint resolution:"
+if ($AllObjectShared) {
+    foreach ($path in @($objectSharedPaths.Keys | Sort-Object)) {
+        if ($foundObjectShared.ContainsKey($path)) {
+            foreach ($source in $foundObjectShared[$path]) {
+                $objectSharedRows += [pscustomobject]@{ Path = $path; Source = $source }
+            }
+        } else {
+            $missingObjectShared += $path
+            $report += "  MISSING OBJECT SHARED: $path"
+        }
+    }
+    $resolvedObjectShared = $objectSharedPaths.Count - $missingObjectShared.Count
+    $report += "Object Shared resolved: $resolvedObjectShared/$($objectSharedPaths.Count)"
+    $report += "Object Shared missing: $($missingObjectShared.Count)"
+    $objectSharedCsvPath = Join-Path $outDir "object-shared-sources.csv"
+    @($objectSharedRows) | Export-Csv -LiteralPath $objectSharedCsvPath -NoTypeInformation -Encoding UTF8
+    $report += "Object Shared sources CSV: $objectSharedCsvPath"
+} else {
+    $report += "Object Shared resolution: not requested (use -AllObjectShared for footprint analysis)"
+}
+$report += "Current map files copied: $($copiedCurrentMap -join ', ')"
 $report += "Total extracted files: $extractedCount"
 $report += ""
 
@@ -277,6 +391,7 @@ $zipSizeMB = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 2)
 "Report: $reportPath"
 "ZIP: $zipPath ($zipSizeMB MB)"
 "Missing required paths: $($missing.Count)"
+"Missing object Shared paths: $($missingObjectShared.Count)"
 if ((Get-Item -LiteralPath $zipPath).Length -gt 24MB) {
     "WARNING: ZIP exceeds GitHub's usual 25 MB web-upload limit. Send report.txt instead or ask for a smaller targeted collection."
 }

@@ -1,0 +1,7 @@
+valid: rc=0; core failures=[]
+bad-army: rc=1; core failures=['army_amounts_exactly_multiplied', 'army_slot_multiset_exactly_multiplied', 'each_original_settings_and_army_record_cloned_exactly_once']
+bad-original: rc=1; core failures=['all_baseline_items_are_unchanged_semantic_prefix', 'army_amounts_exactly_multiplied', 'army_slot_multiset_exactly_multiplied']
+bad-position: rc=1; core failures=['appended_positions_unique_and_disjoint_from_baseline']
+bad-insert: rc=1; core failures=['all_appended_items_are_monsters', 'all_baseline_items_are_unchanged_semantic_prefix', 'appended_item_ids_unique_and_new', 'appended_positions_unique_and_disjoint_from_baseline', 'each_original_settings_and_army_record_cloned_exactly_once']
+ALL SYNTHETIC TEST EXPECTATIONS MET
+Runtime, terrain/occupancy, and minimap checks remain intentionally open.

@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "provenance": "Order-based semantic mapping: collector report required paths 2-69 (sorted MapObjects paths) correspond to bundle documents 304-371. All 68 map monster hrefs match this path set one-to-one and every document root is AdvMapMonsterShared with the expected creature alias. This is not a byte-hash match against the unavailable full user data.pak; filename markers in the supplied bundle are blank.",
+  "source_report": "../evidence-report-20261230_015245.txt",
+  "records": [
+    {
+      "href": "/MapObjects/Academy/Combat_Mage.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Combat_Mage.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-304.xml",
+      "bytes": 1051,
+      "sha256": "17a71d75f098d01dcd8cd70cc61d730cda09d1deebb84d8f55956a73278c8cb5",
+      "creature": "CREATURE_COMBAT_MAGE"
+    },
+    {
+      "href": "/MapObjects/Academy/Djinn_Vizier.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Djinn_Vizier.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-305.xml",
+      "bytes": 1055,
+      "sha256": "4b79f2cf998532072ab1cdb971454a09cbf2a192a10cb7fd471c2e934810176f",
+      "creature": "CREATURE_DJINN_VIZIER"
+    },
+    {
+      "href": "/MapObjects/Academy/Giant.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Giant.xdb",
+      "document": "rmg-xml/doc-306.xml",
+      "bytes": 1014,
+      "sha256": "91e0f8bfee6dc36eb5d5f67319010096919543dbed6a6e6fc216ded4fefea0be",
+      "creature": "CREATURE_GIANT"
+    },
+    {
+      "href": "/MapObjects/Academy/Master_Genie.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Master_Genie.xdb",
+      "document": "rmg-xml/doc-307.xml",
+      "bytes": 1046,
+      "sha256": "22e55e1bb3a74587b1ee1634df0fd243ab583346100d204e100e054a1a44335d",
+      "creature": "CREATURE_MASTER_GENIE"
+    },
+    {
+      "href": "/MapObjects/Academy/Rakshasa.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Rakshasa.xdb",
+      "document": "rmg-xml/doc-308.xml",
+      "bytes": 1016,
+      "sha256": "89e500b48c08430e0550c9982791c70287a25f5dab3ff5282fa410f88f3a144c",
+      "creature": "CREATURE_RAKSHASA"
+    },
+    {
+      "href": "/MapObjects/Academy/Rakshasa_Kshatri.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Rakshasa_Kshatri.xdb",
+      "document": "rmg-xml/doc-309.xml",
+      "bytes": 1071,
+      "sha256": "39893bb0668ff998e5a19383769295853fbcb1e02aae644b5c2e4c69fffa16e8",
+      "creature": "CREATURE_RAKSHASA_KSHATRI"
+    },
+    {
+      "href": "/MapObjects/Academy/Storm_Lord.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Storm_Lord.xdb",
+      "document": "rmg-xml/doc-310.xml",
+      "bytes": 1047,
+      "sha256": "e10bb9460ceb34147d20ffc9896869e230ce4374170cb277e35177668daa38a7",
+      "creature": "CREATURE_STORM_LORD"
+    },
+    {
+      "href": "/MapObjects/Academy/Titan.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Academy/Titan.xdb",
+      "document": "rmg-xml/doc-311.xml",
+      "bytes": 1012,
+      "sha256": "e50bfcdfc5d010658b3b8e34d8c1604a25085f022b6c91468bb829adde412e83",
+      "creature": "CREATURE_TITAN"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Acidic_Hydra.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Acidic_Hydra.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-312.xml",
+      "bytes": 1081,
+      "sha256": "8a4b78087672dbc5dfd53952522e55395e7f1fd3c3272172b0c79c4b8ea15496",
+      "creature": "CREATURE_ACIDIC_HYDRA"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Black_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Black_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-313.xml",
+      "bytes": 1038,
+      "sha256": "a7ae1a64803bf17c16f7fc6f651ddf83904fa7525c01429eacb80e9b3a6f182b",
+      "creature": "CREATURE_BLACK_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Black_Rider.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Black_Rider.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-314.xml",
+      "bytes": 1075,
+      "sha256": "1f5d74d30764e466c14bd053d61ae0295f394d19ea900a35008b8f31753ff35c",
+      "creature": "CREATURE_BLACK_RIDER"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Deep_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Deep_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-315.xml",
+      "bytes": 1026,
+      "sha256": "58327f2949b23b384a4becef328382db39225caddd169059e154e4f9c403ceb0",
+      "creature": "CREATURE_DEEP_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Hydra.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Hydra.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-316.xml",
+      "bytes": 1004,
+      "sha256": "84823f986e0d899d6fb40cb7b712c73d038df26c74e10bdea8c60145779af581",
+      "creature": "CREATURE_HYDRA"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Matriarch.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Matriarch.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-317.xml",
+      "bytes": 1012,
+      "sha256": "aa382220088b2e5ea7d26e1c66f4caf1cba96c1c679fd9a4f87ff3675a8d10e0",
+      "creature": "CREATURE_MATRIARCH"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Matron.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Matron.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-318.xml",
+      "bytes": 1014,
+      "sha256": "28d68378910e7633a7de9f66b05f35a7b7be9f3b3dfb586124e08a2e51452653",
+      "creature": "CREATURE_MATRON"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Minotaur_Captain.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Minotaur_Captain.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-319.xml",
+      "bytes": 1105,
+      "sha256": "47d39eaa6b5725aaccdef7e3f98b050bc3cfba6954b88076c4dae4fa691a5bb2",
+      "creature": "CREATURE_MINOTAUR_CAPTAIN"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Red_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Red_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-320.xml",
+      "bytes": 1069,
+      "sha256": "f2d514221137de149f3c7c7a049a9a9376951f75c348487ab6e8f5e64534d7d5",
+      "creature": "CREATURE_RED_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Rider.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Rider.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-321.xml",
+      "bytes": 1004,
+      "sha256": "e6630463fdad60f3bc14330b9f0c3f8754bf0fa854841bc8646c380409f050e1",
+      "creature": "CREATURE_RIDER"
+    },
+    {
+      "href": "/MapObjects/Dungeon/Shadow_Mistress.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dungeon/Shadow_Mistress.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-322.xml",
+      "bytes": 1077,
+      "sha256": "315aa35718f2cd1927b8231664d50cc092a01e94c3b5ba5b6d57e5d0db965007",
+      "creature": "CREATURE_SHADOW_MISTRESS"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Battlerager.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Battlerager.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-323.xml",
+      "bytes": 1079,
+      "sha256": "4fd9a936b912ed944c6944df76f11dec5b4449e13e24c58d81cedae61963a12e",
+      "creature": "CREATURE_BATTLE_RAGER"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Fire_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Fire_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-324.xml",
+      "bytes": 1013,
+      "sha256": "cd2fd881b165fcb84f1181e75338ebd7fb2b1269a93174f901e197c87fed0dc3",
+      "creature": "CREATURE_FIRE_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Flame_Keeper.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Flame_Keeper.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-325.xml",
+      "bytes": 1079,
+      "sha256": "18f44c3bd9a96e19f144113ab6fe3de93d642c304699256e1dffbded1fdfde72",
+      "creature": "CREATURE_FLAME_KEEPER"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Flame_Mage.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Flame_Mage.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-326.xml",
+      "bytes": 1013,
+      "sha256": "734ad20cd7f52562cf1c4ea9f75bf4e73cbc1362c0750663e1b1ea4fe51dbb63",
+      "creature": "CREATURE_FLAME_MAGE"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Harpooner.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Harpooner.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-327.xml",
+      "bytes": 1066,
+      "sha256": "e81f3699d99a6753dcf2bedbe0aae681ee0f1e07f7109476cdc5302db21e6f63",
+      "creature": "CREATURE_HARPOONER"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Lava_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Lava_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-328.xml",
+      "bytes": 1073,
+      "sha256": "c67ca372ebb353863fbeb5ab4b00cd96db2ff0cdf063388504e4e88435e60e17",
+      "creature": "CREATURE_LAVA_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Magma_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Magma_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-329.xml",
+      "bytes": 1121,
+      "sha256": "c1a083769ca30a34b752de0b27933557365c4a58eb9ad880965840a6efbd3197",
+      "creature": "CREATURE_MAGMA_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Thane.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Thane.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-330.xml",
+      "bytes": 993,
+      "sha256": "4e1b1510ed71438a54c9645d805a9c22c49a795393284e89e2ab8bfbc25a38e4",
+      "creature": "CREATURE_THANE"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Tunder_Thane.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Tunder_Thane.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-331.xml",
+      "bytes": 1085,
+      "sha256": "410e650e8b586f5a3dca53f9361cfd0f4621eca3d63a3ec1ea7a27aeeebb46fb",
+      "creature": "CREATURE_THUNDER_THANE"
+    },
+    {
+      "href": "/MapObjects/Dwarf/Warlord.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Dwarf/Warlord.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-332.xml",
+      "bytes": 1001,
+      "sha256": "c54800f89bf65d8204c5855db7bce58c2e3b21c6e3ffa612be0f9252b29f61b6",
+      "creature": "CREATURE_WARLORD"
+    },
+    {
+      "href": "/MapObjects/Haven/Angel.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Angel.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-333.xml",
+      "bytes": 1005,
+      "sha256": "9b3f875e1ed25ba8a23ae87e657645d54fcb2cc95512d48f6b2bbac771e0187d",
+      "creature": "CREATURE_ANGEL"
+    },
+    {
+      "href": "/MapObjects/Haven/Archangel.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Archangel.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-334.xml",
+      "bytes": 1021,
+      "sha256": "5f87f9db6a15455dd3056f0af7129333f94b2a1892ed947eeb9098f03ce2caeb",
+      "creature": "CREATURE_ARCHANGEL"
+    },
+    {
+      "href": "/MapObjects/Haven/Cavalier.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Cavalier.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-335.xml",
+      "bytes": 1019,
+      "sha256": "aa95b7d9b4bfc46dfb3d84496046e34dc48903e9220466351ba3e5f3f711e0d5",
+      "creature": "CREATURE_CAVALIER"
+    },
+    {
+      "href": "/MapObjects/Haven/Cleric.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Cleric.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-336.xml",
+      "bytes": 1011,
+      "sha256": "d732b1ad93456bce025897469500547c26184f0e58d96303798722c91d77c934",
+      "creature": "CREATURE_CLERIC"
+    },
+    {
+      "href": "/MapObjects/Haven/Priest.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Priest.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-337.xml",
+      "bytes": 1011,
+      "sha256": "43c6617644618e1f1f50d3e3c178b15b03c9df3e96602b98125d739f2b09cacb",
+      "creature": "CREATURE_PRIEST"
+    },
+    {
+      "href": "/MapObjects/Haven/Renegates/Champion.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Renegates/Champion.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-338.xml",
+      "bytes": 989,
+      "sha256": "639b5c85112da9b0d62d7233b3cbe5160a58617dc4a562901dd349c8e45c6c5f",
+      "creature": "CREATURE_CHAMPION"
+    },
+    {
+      "href": "/MapObjects/Haven/Renegates/Seraph.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Haven/Renegates/Seraph.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-339.xml",
+      "bytes": 985,
+      "sha256": "fb98b574dbab99cee32b36562252bd4384716286c2a20f5553ff346a96e1faa9",
+      "creature": "CREATURE_SERAPH"
+    },
+    {
+      "href": "/MapObjects/Inferno/Arch_Demon.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Arch_Demon.xdb",
+      "document": "rmg-xml/doc-340.xml",
+      "bytes": 1045,
+      "sha256": "f968152355b7aea638c573dff3d4b122a154fed4f6f9153953ea815a7db2feb8",
+      "creature": "CREATURE_ARCH_DEMON"
+    },
+    {
+      "href": "/MapObjects/Inferno/ArchDevil.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/ArchDevil.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-341.xml",
+      "bytes": 1029,
+      "sha256": "74b654ffcb2ce72642ab8600aa004bfba00966631123d443b5c1606834d4175d",
+      "creature": "CREATURE_ARCHDEVIL"
+    },
+    {
+      "href": "/MapObjects/Inferno/Hellmare.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Hellmare.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-342.xml",
+      "bytes": 1038,
+      "sha256": "da3195344668a67308c6c8d12bec4382663898ebd5513ca3f95aef6e5d1e9ff8",
+      "creature": "CREATURE_HELLMARE"
+    },
+    {
+      "href": "/MapObjects/Inferno/Horned_Leaper.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Horned_Leaper.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-343.xml",
+      "bytes": 1064,
+      "sha256": "bcd3766508e3a40e329a5b0c82bb80fab78068fd0888bfb4e90f54eb07122fa1",
+      "creature": "CREATURE_HORNED_LEAPER"
+    },
+    {
+      "href": "/MapObjects/Inferno/Nightmare.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Nightmare.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-344.xml",
+      "bytes": 1032,
+      "sha256": "96888b32c1ccb4adb6d83ec3bf8c1cde1793c4db8fb75c93db5166a1b36d7a3a",
+      "creature": "CREATURE_NIGHTMARE"
+    },
+    {
+      "href": "/MapObjects/Inferno/Pit_Spawn.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Pit_Spawn.xdb",
+      "document": "rmg-xml/doc-345.xml",
+      "bytes": 1041,
+      "sha256": "c33d435aaf9a65607341012f97526da32187aba8c909efaf55122eb6c561963f",
+      "creature": "CREATURE_PIT_SPAWN"
+    },
+    {
+      "href": "/MapObjects/Inferno/Succubus_Seducer.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Inferno/Succubus_Seducer.xdb",
+      "document": "rmg-xml/doc-346.xml",
+      "bytes": 1069,
+      "sha256": "2bd8df280ae3b88548401ce6ae49279e5d546a8b717a6afcf9710ec35a9f5e7b",
+      "creature": "CREATURE_SUCCUBUS_SEDUCER"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Alt_upgrade/Banshee.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Alt_upgrade/Banshee.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-347.xml",
+      "bytes": 1037,
+      "sha256": "dde2acec249a8eb2ae0f71c9961e3335daa5dfc6515996a75cc8b6c3c8ef8bab",
+      "creature": "CREATURE_BANSHEE"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Alt_upgrade/Horror_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Alt_upgrade/Horror_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-348.xml",
+      "bytes": 1058,
+      "sha256": "3db8e14870b2959ca71a97890729dbc79ba62af083819675a29d32b87d984a5d",
+      "creature": "CREATURE_HORROR_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Alt_upgrade/Lich_Master.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Alt_upgrade/Lich_Master.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-349.xml",
+      "bytes": 1050,
+      "sha256": "5c5ec3227fa087c2b0f8f5a985395c32549e66cb5cd2751cbf59dce2f8eb0277",
+      "creature": "CREATURE_LICH_MASTER"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Alt_upgrade/Nosferatu.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Alt_upgrade/Nosferatu.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-350.xml",
+      "bytes": 1045,
+      "sha256": "a4e22259b6f490f02f73e5f689a2f39de8d3ad236e83def13a90930532de9715",
+      "creature": "CREATURE_NOSFERATU"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Bone_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Bone_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-351.xml",
+      "bytes": 1046,
+      "sha256": "b057e02f2eec81381cfc89b431d597647295aa65eb0033563c08d8d3df6c5288",
+      "creature": "CREATURE_BONE_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Demilich.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Demilich.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-352.xml",
+      "bytes": 1038,
+      "sha256": "d89b0bd8b1d3f0b89ffe064175f16597ad88eae203683a96a86d50f0841e5f07",
+      "creature": "CREATURE_DEMILICH"
+    },
+    {
+      "href": "/MapObjects/Necropolis/Vampire.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Necropolis/Vampire.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-353.xml",
+      "bytes": 1032,
+      "sha256": "ac28a5d71f2f59317d9dfa651995918b930ab978c42adbf5c7d1a8f35694e17e",
+      "creature": "CREATURE_VAMPIRE"
+    },
+    {
+      "href": "/MapObjects/Neutral/Air_Elemental.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Neutral/Air_Elemental.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-354.xml",
+      "bytes": 1037,
+      "sha256": "b2c6c67e73c0f7b02e358ce8404f087aac272fff42eb8faf404d1f00a16d52db",
+      "creature": "CREATURE_AIR_ELEMENTAL"
+    },
+    {
+      "href": "/MapObjects/Neutral/Manticore.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Neutral/Manticore.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-355.xml",
+      "bytes": 1005,
+      "sha256": "85631b2913b1a6218106306790533f5480bd4cfa4cfb857d0965dba274503b43",
+      "creature": "CREATURE_MANTICORE"
+    },
+    {
+      "href": "/MapObjects/Neutral/Mummy.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Neutral/Mummy.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-356.xml",
+      "bytes": 989,
+      "sha256": "dcfc25de78c8ea58c57084b918713bb6d8e0091ce188fbc27a5bd491105f2cc4",
+      "creature": "CREATURE_MUMMY"
+    },
+    {
+      "href": "/MapObjects/Neutral/Phoenix.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Neutral/Phoenix.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-357.xml",
+      "bytes": 1027,
+      "sha256": "fa95ac55c0db32e4c725f7246a8955936657b159a85c04725872e52216f0a3c1",
+      "creature": "CREATURE_PHOENIX"
+    },
+    {
+      "href": "/MapObjects/Preserve/Alt_upgrade/Anger_Treant.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Alt_upgrade/Anger_Treant.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-358.xml",
+      "bytes": 1056,
+      "sha256": "bd97c6ef656117641a7ad579a4fde986a5e434976295dc49b7879e4cab17d39e",
+      "creature": "CREATURE_ANGER_TREANT"
+    },
+    {
+      "href": "/MapObjects/Preserve/Alt_upgrade/High_Druid.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Alt_upgrade/High_Druid.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-359.xml",
+      "bytes": 1048,
+      "sha256": "95cf2802fa74bb13532b094885f53fac2bc4d2f034ae7aaf833889b79189257e",
+      "creature": "CREATURE_HIGH_DRUID"
+    },
+    {
+      "href": "/MapObjects/Preserve/Alt_upgrade/Rainbow_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Alt_upgrade/Rainbow_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-360.xml",
+      "bytes": 1066,
+      "sha256": "0380c3b9b2815144733de99ec2790981103a2fd3e692006fd718fd0532df88e8",
+      "creature": "CREATURE_RAINBOW_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Preserve/Alt_upgrade/White_Unicorn.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Alt_upgrade/White_Unicorn.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-361.xml",
+      "bytes": 1060,
+      "sha256": "af328f952fdb387ba8d10acf948f931b43ae70a1f418dca6e5822f94eab10cd9",
+      "creature": "CREATURE_WHITE_UNICORN"
+    },
+    {
+      "href": "/MapObjects/Preserve/Gold_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Gold_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-362.xml",
+      "bytes": 1043,
+      "sha256": "fa409625c067131963dc2ac46e50e0b50b92563170364fce8dcae9378ba5270c",
+      "creature": "CREATURE_GOLD_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Preserve/Green_Dragon.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Green_Dragon.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-363.xml",
+      "bytes": 1031,
+      "sha256": "3b834bda39ddb7f5cb5e9fc1d421cdd4806a8e091b89d8cf2be4d9de524f67a9",
+      "creature": "CREATURE_GREEN_DRAGON"
+    },
+    {
+      "href": "/MapObjects/Preserve/Unicorn.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/Unicorn.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-364.xml",
+      "bytes": 1015,
+      "sha256": "96ea62d134c32f91bdb698c1c7ddbc0b9d32051df63ac942a36ec452538f9cc3",
+      "creature": "CREATURE_UNICORN"
+    },
+    {
+      "href": "/MapObjects/Preserve/War_Unicorn.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Preserve/War_Unicorn.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-365.xml",
+      "bytes": 1035,
+      "sha256": "5b39eb0feaaa4d2f98794791e6f1b9695676d8a0fa02de5d726d48abb3cd0fd5",
+      "creature": "CREATURE_WAR_UNICORN"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Bloodeyed_Cyclop.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Bloodeyed_Cyclop.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-366.xml",
+      "bytes": 1036,
+      "sha256": "fb6e18610530493d1bf53fabe6710ba5739ccefdef58145fe5a1b35fcf45c6d5",
+      "creature": "CREATURE_CYCLOP_BLOODEYED"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Chieftain.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Chieftain.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-367.xml",
+      "bytes": 1028,
+      "sha256": "bf511c85c3d43f399b1ec31c92db47cd64a5ecad69ae9c882b8ff38b4c285c45",
+      "creature": "CREATURE_ORCCHIEF_CHIEFTAIN"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Hag.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Hag.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-368.xml",
+      "bytes": 1004,
+      "sha256": "7001df92517e0fe57a51250d5b8b411f1a93d8fc0d7023915747eeb96201e6ec",
+      "creature": "CREATURE_SHAMAN_HAG"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Paokai.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Paokai.xdb",
+      "document": "rmg-xml/doc-369.xml",
+      "bytes": 1012,
+      "sha256": "08ba8612b83aea711cf7df81bf937986a26568e41becf0ec93e7610299019306",
+      "creature": "CREATURE_WYVERN_PAOKAI"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Untamed_Cyclop.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Untamed_Cyclop.(AdvMapMonsterShared).xdb",
+      "document": "rmg-xml/doc-370.xml",
+      "bytes": 1024,
+      "sha256": "8325ad0376f9b8c9c0607bc37339d183a9239b9ed159bec0b00ccddb684aa0c1",
+      "creature": "CREATURE_CYCLOP_UNTAMED"
+    },
+    {
+      "href": "/MapObjects/Stronghold/Wyvern.xdb#xpointer(/AdvMapMonsterShared)",
+      "path": "MapObjects/Stronghold/Wyvern.xdb",
+      "document": "rmg-xml/doc-371.xml",
+      "bytes": 990,
+      "sha256": "355729fe165f9ebb482a639c799937b4886f0ee257a7275258b0e73f73903778",
+      "creature": "CREATURE_WYVERN"
+    }
+  ]
+}
