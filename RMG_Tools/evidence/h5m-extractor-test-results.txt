@@ -1,0 +1,25 @@
+H5M extractor verification — Linux Python 3.11.2
+
+Commands:
+  python3 -m unittest -v test_extract_rmg_h5m.py test_build_shared_map.py
+  python3 test_rmg_map_tool.py
+  python3 -m py_compile RMG_Tools/extract_rmg_h5m.py RMG_Tools/test_extract_rmg_h5m.py
+  git diff --check -- RMG_Tools/README.md RMG_Tools/extract_rmg_h5m.py RMG_Tools/test_extract_rmg_h5m.py
+
+Results:
+  extract_rmg_h5m.py + build_shared_map.py: 11/11 tests passed.
+  H5M tests cover valid extraction, source hash preservation, census, missing and
+  multiple map.xdb rejection, traversal rejection, case-insensitive duplicate
+  rejection, and existing-output preservation.
+  Repository reference integration passed: 372 monsters, 372 unique positions,
+  770 army slots, 31,242 total amount, seed 1798560000, RESOURCE_LITTLE,
+  EXP_LITTLE. Reference map SHA256:
+  f4b8d8df049c873a1257c501115d4d42922e739e0eb5e22479a18f3f407bd020
+  CLI smoke test on a temporary H5M containing that reference XML passed.
+  Malformed numeric army amount produced the expected ExtractionError and no
+  output directory.
+  Existing rmg_map_tool.py synthetic expectations passed; runtime, terrain /
+  occupancy, minimap, LAN/hotseat, and save/load checks remain intentionally open.
+
+These are local extraction and synthetic checks only. No Windows PowerShell
+collector, game process, candidate mod, or runtime occupancy test was executed.

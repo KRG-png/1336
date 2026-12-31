@@ -19,6 +19,10 @@ and save/load remain required checks, not completed results.
 - `Collect_RMG_Evidence.ps1` — read-only file/archive/process collector. Use
   `-AllObjectShared` to resolve every object Shared XDB and `-IncludeCurrentMap`
   to copy the actual map, terrain, and minimap evidence.
+- `extract_rmg_h5m.py` — read-only, fail-closed extraction of one saved H5M
+  into `CurrentMap/` for the file collector. It requires exactly one `map.xdb`,
+  rejects unsafe/duplicate paths and existing output directories, and records
+  source/map hashes plus a monster/army census. It does not generate a map.
 - `Collect_RMG_Runtime_Memory.ps1` — opt-in read-only Windows memory probe. It
   uses `OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ)` and
   `ReadProcessMemory`; it does not write memory, inject code, call game
@@ -31,6 +35,8 @@ and save/load remain required checks, not completed results.
   and synthetic tests. Passing synthetic fixtures is not game-runtime proof.
 - `test_build_shared_map.py` — tests for exact lookup, identical duplicates,
   conflicts, wrong roots, and unsafe hrefs.
+- `test_extract_rmg_h5m.py` — synthetic H5M safety/census tests and, when the
+  repository reference is present, a 372/770 reference census check.
 
 ## Run on the Windows installation
 
@@ -43,11 +49,38 @@ relative `.\...ps1` commands below:
 ```powershell
 cd "C:\path\to\the\extracted\RMG_Tools"
 Get-ChildItem -File *.ps1
+Get-ChildItem -File *.py
 ```
 
-Both `Collect_RMG_Evidence.ps1` and `Collect_RMG_Runtime_Memory.ps1` must be
-listed. `.\script.ps1` does not search subdirectories; alternatively, pass the
-script's full path to `powershell.exe -File`.
+Both PowerShell scripts and `extract_rmg_h5m.py` must be listed.
+`.\script.ps1` does not search subdirectories; alternatively, pass the script's
+full path to `powershell.exe -File`.
+
+### Read an already saved H5M (do not generate again)
+
+If the map was saved as `Maps\rmg_baseline_1798560000.h5m`, extract that exact
+archive first. Run this from the extracted `RMG_Tools` directory:
+
+```powershell
+py -3 .\extract_rmg_h5m.py `
+  --map "D:\Games\Heroes V online\Maps\rmg_baseline_1798560000.h5m" `
+  --output "$env:USERPROFILE\Desktop\RMG_h5m_input"
+```
+
+The output directory must not already exist; for a retry, choose a new name such
+as `RMG_h5m_input_2`. A successful run prints the census and writes
+`extraction.json`. Then use the extracted XML in the file-collector command:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Collect_RMG_Evidence.ps1 `
+  -GameRoot "D:\Games\Heroes V online" `
+  -MapPath "$env:USERPROFILE\Desktop\RMG_h5m_input\CurrentMap\map.xdb" `
+  -OutputRoot "$env:USERPROFILE\Desktop" -AllObjectShared -IncludeCurrentMap
+```
+
+This reads the saved H5M rather than assuming that `Data\RMGTemp\CurrentMap`
+contains the same generation. The H5M extractor and file collector write only
+new evidence files; neither modifies the source map, game archives, or EXE.
 
 Use the same elevation as the game. The defaults below pin the runtime probe to
 the known Combined EXE SHA256
@@ -55,8 +88,10 @@ the known Combined EXE SHA256
 If the running EXE differs, the probe skips it unless `-AllowUnknownBuild` is
 explicitly supplied; unknown-build output is unvalidated evidence only.
 
-1. Generate and load the map with the current game. Leave it running for the
-   memory probe. Do not replace the EXE or install a mod for this evidence step.
+1. For a new generation, generate and load the map with the current game. If
+   using the saved-H5M workflow above, load that saved map instead and do not
+   generate again. Leave the game running for the memory probe. Do not replace
+   the EXE or install a mod for this evidence step.
 2. Run the file collector (adjust the game/map/output paths):
 
    ```powershell
@@ -101,6 +136,9 @@ explicitly supplied; unknown-build output is unvalidated evidence only.
 
 ## Verification already performed here
 
+- `python3 -m unittest -v test_extract_rmg_h5m.py`: 7/7 passed, including the
+  repository reference census (372 monsters, 372 unique positions, 770 slots,
+  31,242 units). These are extraction/synthetic checks, not Windows game proof.
 - `python3 -m unittest -v test_build_shared_map.py`: 4/4 passed.
 - Existing `test_rmg_map_tool.py`: valid synthetic doubling passed its core
   checks; defective army/original/position/insert fixtures failed as intended.
